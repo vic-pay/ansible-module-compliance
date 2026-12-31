@@ -1,0 +1,35 @@
+---
+compliance_prepare: True
+
+compliance_env: prod
+compliance_device_type: linux
+compliance_apps: ["os"]
+
+compliance:
+  prod:
+    linux:
+      tasks:
+        - include:
+            - files/linux/prod/ssh.yml
+            - files/linux/prod/access.yml
+          become: False
+          app: os
+        - include:
+            - files/linux/prod/sssd.yml
+          become: True
+          app: os
+
+  test:
+    linux:
+      tasks:
+        - include:
+            - files/linux/test/exec.yml
+            - files/linux/test/folder.yml
+            - files/linux/test/file.yml
+          become: False
+          app: os
+        - include:
+            - files/linux/test/become.yml
+          become: True
+          app: os
+        

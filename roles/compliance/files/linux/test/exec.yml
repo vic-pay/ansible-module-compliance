@@ -1,0 +1,29 @@
+---
+- name: Exec ls - Should success
+  ym_compliance_exec:
+    exec: ls -l
+
+- name: Exec stat - Should success
+  ym_compliance_exec:
+    exec: stat /tmp/should_not_exists
+    exit_codes:
+      - 1
+
+- name: Exec echo - Should success
+  ym_compliance_exec:
+    exec: echo test
+    stdout_regexp_list:
+      - "test"
+
+- name: Exec stat (ls and negate exit code check) - Should fail
+  ym_compliance_exec:
+    exec: ls
+    exit_codes:
+      - 0
+    exit_negate_check: True
+  ignore_errors: yes
+
+- name: Exec stat (file not exists) - Should Fail
+  ym_compliance_exec:
+    exec: stat /tmp/should_not_exists
+  ignore_errors: yes

@@ -1,0 +1,9 @@
+---
+- name: run whoami
+  shell: whoami
+  register: whoami
+  changed_when: false
+
+- name: print user
+  debug: 
+    msg: "{{ whoami.stdout }}"

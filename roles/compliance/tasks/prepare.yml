@@ -1,0 +1,9 @@
+---
+- name: set environment test
+  set_fact:
+    compliance_env: test
+  when: "inventory_hostname in groups.get('test', [])"
+
+- name: set device type
+  set_fact:
+    compliance_device_type: "{{ ansible_system | lower }}"

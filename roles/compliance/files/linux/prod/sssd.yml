@@ -1,0 +1,12 @@
+---
+- name: SSSD - AD
+  ym_compliance_file:
+    path: /etc/sssd/sssd.conf
+    owner: root
+    group: root
+    modes:
+      - '660'
+      - '640'
+      - '600'
+    regexp_list:
+      - 'id_provider\W*=\W*ldap.*'

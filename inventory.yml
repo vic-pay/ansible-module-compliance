@@ -1,0 +1,18 @@
+---
+all:
+  children:
+    prod:
+      hosts:
+        prodhost:
+          ansible_host: localhost
+          ansible_connection: local
+    dev:
+      hosts:
+        devhost:
+          ansible_host: localhost
+          ansible_connection: local
+    test:
+      hosts:
+        testhost:
+          ansible_host: localhost
+          ansible_connection: local

@@ -1,0 +1,34 @@
+---
+- name: File (combined) - Should success
+  ym_compliance_file:
+    path: /etc/hosts
+    owner: root
+    group: root
+    modes:
+      - '644'
+    regexp_list:
+      - '.*'
+
+- name: File (regexp with OR) - Should success
+  ym_compliance_file:
+    path: /etc/hosts
+    regexp_list:
+      - '.*'
+      - 'should_not_be_in_file'
+  ignore_errors: yes
+
+- name: File (regexp with AND) - Should fail
+  ym_compliance_file:
+    path: /etc/hosts
+    regexp_list:
+      - '.*'
+      - 'should not be in file'
+    regexp_mode: and
+  ignore_errors: yes
+
+- name: File (no str in file) - Should fail
+  ym_compliance_file:
+    path: /etc/hosts
+    regexp_list:
+      - 'should_not_be_in_file'
+  ignore_errors: yes

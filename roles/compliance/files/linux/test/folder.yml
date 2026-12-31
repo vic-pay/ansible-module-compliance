@@ -1,0 +1,41 @@
+---
+- name: Dir (combined) - Should success
+  ym_compliance_file:
+    path: /tmp
+    owner: root
+    group: root
+    modes:
+      - '777'
+      - '775'
+      - '755'
+
+- name: Dir (no permissions) - Should fail
+  ym_compliance_file:
+    path: /tmp
+    modes:
+      - '444'
+  ignore_errors: yes
+
+- name: Dir (no user) - Should fail
+  ym_compliance_file:
+    path: /tmp
+    owner: notroot
+  ignore_errors: yes
+
+- name: Dir (no group) - Should fail
+  ym_compliance_file:
+    path: /tmp
+    group: notroot
+  ignore_errors: yes
+
+- name: Dir (not found) - Should fail
+  ym_compliance_file:
+    path: /tmp/should_not_exists
+    modes:
+      - '777'
+  ignore_errors: yes
+
+- name: Dir (no params) - Should fail
+  ym_compliance_file:
+    path: /tmp
+  ignore_errors: yes

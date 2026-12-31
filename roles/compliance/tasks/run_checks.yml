@@ -1,0 +1,11 @@
+---
+- name: import and run compliance tasks
+  include_tasks: "{{ item.1 }}"
+  with_subelements: 
+    - "{{ compliance[compliance_env][compliance_device_type].tasks }}"
+    - include
+  loop_control:
+    label: "{{ item.1 }}"
+  when: 
+    - item.0.app in compliance_apps
+    - (ansible_user_id == 'root' and item.0.become) or not item.0.become

@@ -1,0 +1,11 @@
+---
+- name: Security access - deny all
+  ym_compliance_file:
+    path: /etc/security/access.conf
+    owner: root
+    group: root
+    modes:
+      - '664'
+      - '644'
+    regexp_list:
+      - '-\W*:\W*ALL\W*:\W*ALL'

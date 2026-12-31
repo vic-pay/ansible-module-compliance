@@ -1,0 +1,13 @@
+---
+- name: prepare compliance vars
+  import_tasks: prepare.yml
+  tags:
+    - compliance
+    - compliance_prepare
+  when: compliance_prepare
+
+- name: run compliance checks
+  import_tasks: run_checks.yml
+  tags:
+    - compliance
+    - compliance_run_checks
